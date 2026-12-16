@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 /-!
 # Predicting one coordinate of an unknown polynomial flow
