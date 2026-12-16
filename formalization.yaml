@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "An adaptive query lower bound for one coordinate of a polynomial flow"
+  description: >-
+    A real polynomial vector field of degree at most d in n variables
+    preserves some linear subspace of dimension at most r. The solution
+    starts at zero and exists through H. For 3 <= d, 2 <= r <= n and
+    0 < T <= H, estimating its second coordinate at T to any fixed finite
+    absolute tolerance requires at least binomial(r+d,d) vector replies
+    in the deterministic worst case. This holds for adaptive point evaluations
+    and for a common scalar linear functional applied to all components
+    at each query. The class has no common coefficient bound.
+  authors: ["Amos Poznanski"]
+  responsible_maintainers: ["Amos Poznanski"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NA, math.DS]
+  msc2020: [65Y20, 65L05, 34A12]
+sources:
+  - title: "Adaptive lower bounds for one coordinate of a polynomial flow"
+    type: original-proof
+    relationship: other
+    authors: ["Amos Poznanski"]
+    note: >-
+      First public presentation by this project of the higher-degree coordinate
+      lower bound, developed in private working notes and Lean. Priority has
+      not been independently established.
+  - title: "Some nonlinear problems are as easy as the approximation problem"
+    type: paper
+    authors: ["G. W. Wasilkowski"]
+    location: "https://doi.org/10.1016/0898-1221(84)90063-4"
+    relationship: background
+    note: "Lemma 3.1 gives a related base-input and common-kernel argument."
+  - title: "Asymptotically tight worst case complexity bounds for initial-value problems with nonadaptive information"
+    type: paper
+    authors: ["B. Kacewicz"]
+    location: "https://doi.org/10.1016/j.jco.2018.02.002"
+    relationship: background
+    note: "Information complexity of ordinary differential equations under other class and oracle assumptions."
+related_formalizations: []
+status:
+  scope: "Adaptive lower bounds for the second coordinate, degree at least three, active cap at least two."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4, Mathlib, symbolic calculations and numerical experiments."
+      prompting_notes: >-
+        Amos Poznanski directed the research on prediction complexity,
+        requested formal verification and selected the scope for publication.
+  notes: >-
+    OpenAI assistants developed the mathematical construction and proof,
+    wrote the Lean code, performed checks and prepared the exposition.
+    Guided Nested Evo-QFON experiments explored polynomial identities.
+    The proof uses no experimental or learned assumptions.
+fidelity:
+  divergences: >-
+    Polynomial functions are specified by formation rules. The invariant
+    subspace is the range of a linear map. Inputs include a solution as a
+    witness, hidden from the strategy. Only the two coordinate lower bounds
+    are submitted. No upper bound, noise model or runtime bound is asserted.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    No independent review or priority determination. Two intentional challenge
+    holes specify the statements. Solution counts exclude the Challenge.
